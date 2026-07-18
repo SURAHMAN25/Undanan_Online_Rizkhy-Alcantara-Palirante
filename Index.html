@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Undangan Pernikahan — Rizkhy &amp; Feronikaa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@500;600;700&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FBF6EC;
+    --ivory-deep:#F3EAD8;
+    --wine:#3F0F1D;
+    --wine-deep:#2B0813;
+    --gold:#C6A15B;
+    --gold-light:#E4CFA0;
+    --gold-deep:#9C7C3C;
+    --ink:#2B1D17;
+    --ink-soft:#5B4B41;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--wine-deep);
+    color:var(--ink);
+    font-family:'Cormorant Garamond', serif;
+    overflow-x:hidden;
+  }
+  .display{font-family:'Playfair Display', serif;}
+  .script{font-family:'Tangerine', cursive;}
+
+  /* ===== decorative arch frame ===== */
+  .arch-top{
+    position:absolute; top:0; left:50%; transform:translateX(-50%);
+    width:100%; max-width:520px; height:auto; opacity:.9; pointer-events:none;
+  }
+  .corner{
+    position:absolute; width:70px; height:70px; opacity:.85; pointer-events:none;
+  }
+  .corner svg{width:100%;height:100%;}
+
+  /* ===== COVER ===== */
+  #cover{
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 50% 18%, rgba(198,161,91,0.16), transparent 55%),
+      linear-gradient(180deg, var(--wine) 0%, var(--wine-deep) 100%);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; position:relative; padding:48px 24px; color:var(--gold-light);
+    max-width:520px; margin:0 auto; overflow:hidden;
+  }
+  #cover::before, #cover::after{
+    content:""; position:absolute; left:16px; right:16px; top:16px; bottom:16px;
+    border:1px solid rgba(198,161,91,0.55); pointer-events:none;
+  }
+  #cover::after{ left:22px; right:22px; top:22px; bottom:22px; border-width:0.5px; }
+  .eyebrow{
+    letter-spacing:4px; font-size:12px; text-transform:uppercase; color:var(--gold);
+    font-family:'Cormorant Garamond', serif; margin-bottom:18px;
+    animation: fadeInUp 1s ease both;
+  }
+  .monogram{
+    font-family:'Tangerine', cursive; font-size:96px; line-height:1; color:var(--gold);
+    margin:6px 0 10px;
+    animation: floatIn 1.2s ease both;
+  }
+  .cover-names{
+    font-family:'Playfair Display', serif; font-size:30px; font-weight:600;
+    color:var(--ivory); letter-spacing:1px; line-height:1.35; margin-bottom:6px;
+    animation: fadeInUp 1.3s ease both;
+  }
+  .cover-amp{ font-family:'Tangerine', cursive; font-size:44px; color:var(--gold); display:block; margin:2px 0;}
+  .cover-date{
+    margin-top:22px; letter-spacing:3px; font-size:14px; color:var(--gold-light);
+    text-transform:uppercase; font-family:'Cormorant Garamond',serif;
+    animation: fadeIn 1.5s ease both;
+  }
+  .to-block{
+    margin-top:34px; padding-top:22px; border-top:1px solid rgba(198,161,91,0.4);
+    width:100%; max-width:320px;
+    animation: fadeInUp 1.6s ease both;
+  }
+  .to-label{ font-size:13px; letter-spacing:2px; color:var(--gold); text-transform:uppercase;}
+  .to-name{ font-family:'Playfair Display',serif; font-size:22px; color:var(--ivory); margin-top:8px; font-weight:500;}
+  .open-btn{
+    margin-top:36px; background:transparent; border:1px solid var(--gold);
+    color:var(--gold-light); font-family:'Cormorant Garamond',serif; font-size:16px;
+    letter-spacing:2px; text-transform:uppercase; padding:14px 34px; border-radius:2px;
+    cursor:pointer; transition:all .35s ease; display:inline-flex; align-items:center; gap:10px;
+    animation: pulseGlow 2s infinite ease-in-out;
+  }
+  .open-btn:hover{ background:var(--gold); color:var(--wine-deep); }
+  .env-icon{ width:16px; height:16px; display:inline-block; }
+
+  @keyframes fadeInUp{
+    from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+  @keyframes floatIn{
+    0%{opacity:0; transform:translateY(18px) scale(0.95);} 60%{opacity:1; transform:translateY(-6px) scale(1.02);} 100%{opacity:1; transform:translateY(0) scale(1);} }
+  @keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+  @keyframes pulseGlow{
+    0%,100%{box-shadow:0 0 0 rgba(198,161,91,0); transform:translateY(0);} 50%{box-shadow:0 0 18px rgba(198,161,91,0.25); transform:translateY(-2px);} }
+
+  /* ===== MAIN CONTENT ===== */
+  #main{
+    display:none; background:var(--ivory); max-width:520px; margin:0 auto;
+    position:relative;
+  }
+  section{ padding:70px 30px; position:relative; text-align:center; }
+  .divider{
+    width:60px; height:1px; background:var(--gold-deep); margin:24px auto;
+  }
+  .divider-orn{ font-family:'Tangerine',cursive; font-size:32px; color:var(--gold-deep); margin:10px 0;}
+  .wedding-decor{
+    position:absolute; font-size:24px; color:var(--gold-deep); opacity:.7; pointer-events:none;
+    animation: drift 4s ease-in-out infinite;
+  }
+  .wedding-decor.heart{ top:18px; left:18px; }
+  .wedding-decor.bloom{ top:18px; right:18px; animation-delay:.8s; }
+  .wedding-decor.ring{ bottom:18px; left:20px; animation-delay:1.2s; }
+  .wedding-decor.spark{ bottom:18px; right:20px; animation-delay:1.6s; }
+  h2.section-title{
+    font-family:'Playfair Display',serif; font-weight:600; font-size:22px;
+    letter-spacing:2px; text-transform:uppercase; color:var(--wine); margin-bottom:6px;
+  }
+  .verse{
+    font-size:20px; line-height:1.9; color:var(--ink-soft); font-style:italic;
+    max-width:400px; margin:0 auto;
+  }
+  .verse-ref{
+    display:block; margin-top:16px; font-size:14px; letter-spacing:2px;
+    text-transform:uppercase; color:var(--gold-deep); font-style:normal;
+  }
+
+  .fade-up{ opacity:0; transform:translateY(24px); transition:opacity .9s ease, transform .9s ease; }
+  .fade-up.in{ opacity:1; transform:translateY(0); }
+  @keyframes drift{
+    0%,100%{ transform:translateY(0) rotate(0deg); }
+    50%{ transform:translateY(-8px) rotate(6deg); }
+  }
+
+  /* couple */
+  .couple-card{ margin:10px 0 14px; padding:6px 0; }
+  .avatar-frame{
+    width:132px; height:132px; border-radius:50%; border:1px solid var(--gold);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 14px;
+    position:relative;
+    box-shadow:0 0 0 6px rgba(198,161,91,0.08);
+  }
+  .avatar-frame::before{
+    content:""; position:absolute; inset:8px; border:1px solid var(--gold-light);
+    border-radius:50%;
+  }
+  .avatar-initial{ font-family:'Tangerine',cursive; font-size:60px; color:var(--gold-deep); }
+  .full-name{ font-family:'Playfair Display',serif; font-size:22px; color:var(--wine); font-weight:600; margin-bottom:4px;}
+  .parents{ font-size:15px; color:var(--ink-soft); line-height:1.5; }
+  .couple-and{ font-family:'Tangerine',cursive; font-size:42px; color:var(--gold-deep); margin:8px 0 4px; }
+
+  /* event */
+  .event-card{
+    background:var(--ivory-deep); border:1px solid var(--gold-light); border-radius:4px;
+    padding:30px 22px; margin:22px 0; text-align:center;
+  }
+  .event-icon{ font-family:'Tangerine',cursive; font-size:34px; color:var(--gold-deep); }
+  .event-name{ font-family:'Playfair Display',serif; font-size:19px; color:var(--wine); margin:8px 0 12px; font-weight:600; letter-spacing:.5px;}
+  .event-line{ font-size:17px; color:var(--ink-soft); line-height:1.7; }
+  .map-btn{
+    margin-top:16px; display:inline-block; border:1px solid var(--gold-deep); color:var(--gold-deep);
+    text-decoration:none; font-size:13px; letter-spacing:1.5px; text-transform:uppercase;
+    padding:10px 22px; border-radius:2px; transition:.3s;
+  }
+  .map-btn:hover{ background:var(--gold-deep); color:var(--ivory); }
+
+  /* countdown */
+  .countdown{ display:flex; justify-content:center; gap:14px; margin-top:26px; flex-wrap:wrap; }
+  .cd-box{ min-width:64px; }
+  .cd-num{ font-family:'Playfair Display',serif; font-size:30px; color:var(--wine); font-weight:600; }
+  .cd-label{ font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold-deep); margin-top:2px; }
+
+  /* wishes */
+  .wish-note{ font-size:16px; color:var(--ink-soft); max-width:380px; margin:0 auto 20px; line-height:1.7; }
+  .send-btn{
+    display:inline-flex; align-items:center; gap:8px; background:var(--wine); color:var(--ivory);
+    text-decoration:none; padding:14px 30px; border-radius:2px; font-size:14px;
+    letter-spacing:1.5px; text-transform:uppercase; transition:.3s;
+  }
+  .send-btn:hover{ background:var(--wine-deep); }
+
+  /* closing */
+  #closing{ background:var(--wine-deep); color:var(--gold-light); padding:80px 30px; }
+  #closing .verse{ color:var(--ivory); }
+  #closing .verse-ref{ color:var(--gold); }
+  .footer-names{ font-family:'Tangerine',cursive; font-size:46px; color:var(--gold); margin-top:26px; }
+  .footer-thanks{ font-size:14px; letter-spacing:1px; color:var(--gold-light); margin-top:14px; }
+
+  @media (max-width: 480px){
+    #cover{
+      padding:32px 16px;
+      min-height:100svh;
+    }
+    #cover::before, #cover::after{ left:10px; right:10px; top:10px; bottom:10px; }
+    #cover::after{ left:14px; right:14px; top:14px; bottom:14px; }
+    .corner{ width:48px; height:48px; }
+    .eyebrow{ font-size:11px; letter-spacing:3px; margin-bottom:14px; }
+    .monogram{ font-size:72px; }
+    .cover-names{ font-size:22px; line-height:1.25; }
+    .cover-date{ font-size:12px; margin-top:16px; }
+    .to-block{ margin-top:24px; max-width:280px; }
+    .to-label{ font-size:12px; }
+    .to-name{ font-size:18px; }
+    .open-btn{ width:100%; justify-content:center; padding:12px 20px; font-size:14px; }
+
+    section{ padding:56px 20px; }
+    .verse{ font-size:17px; line-height:1.8; }
+    .avatar-frame{ width:120px; height:120px; }
+    .avatar-initial{ font-size:48px; }
+    .full-name{ font-size:20px; }
+    .parents{ font-size:15px; }
+    .event-card{ padding:24px 16px; margin:18px 0; }
+    .event-name{ font-size:17px; }
+    .event-line{ font-size:15px; }
+    .countdown{ gap:10px; }
+    .cd-box{ min-width:54px; }
+    .cd-num{ font-size:24px; }
+    .cd-label{ font-size:10px; }
+    .wish-note{ font-size:15px; }
+    .send-btn{ width:100%; justify-content:center; padding:13px 20px; font-size:13px; }
+    #closing{ padding:64px 20px; }
+    .footer-names{ font-size:36px; }
+    .footer-thanks{ font-size:13px; }
+  }
+
+  a{color:inherit;}
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<div id="cover">
+  <svg class="corner" style="top:26px;left:26px;" viewBox="0 0 70 70"><path d="M2 2 L2 40 Q2 2 40 2" stroke="#C6A15B" stroke-width="1" fill="none"/><circle cx="2" cy="2" r="3" fill="#C6A15B"/></svg>
+  <svg class="corner" style="top:26px;right:26px;transform:scaleX(-1);" viewBox="0 0 70 70"><path d="M2 2 L2 40 Q2 2 40 2" stroke="#C6A15B" stroke-width="1" fill="none"/><circle cx="2" cy="2" r="3" fill="#C6A15B"/></svg>
+  <svg class="corner" style="bottom:26px;left:26px;transform:scaleY(-1);" viewBox="0 0 70 70"><path d="M2 2 L2 40 Q2 2 40 2" stroke="#C6A15B" stroke-width="1" fill="none"/><circle cx="2" cy="2" r="3" fill="#C6A15B"/></svg>
+  <svg class="corner" style="bottom:26px;right:26px;transform:scale(-1,-1);" viewBox="0 0 70 70"><path d="M2 2 L2 40 Q2 2 40 2" stroke="#C6A15B" stroke-width="1" fill="none"/><circle cx="2" cy="2" r="3" fill="#C6A15B"/></svg>
+
+  <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#C6A15B" stroke-width="1"><path d="M12 2 L12 22 M6 6 L18 6"/></svg>
+  <div class="eyebrow" style="margin-top:16px;">Dengan penuh syukur kepada Tuhan</div>
+  <div class="monogram">R &amp; F</div>
+  <div class="cover-names">RIZKHY ALCANTARA PALIRANTE<span class="cover-amp">&amp;</span>FERONIKAA ITINKK VELOVE</div>
+  <div class="cover-date">Kamis · 30 Juli 2026</div>
+
+  <div class="to-block">
+    <div class="to-label">Kepada Yth. Bapak / Ibu / Saudara/i</div>
+    <div class="to-name" id="guestName">Tamu Undangan</div>
+  </div>
+
+  <button class="open-btn" onclick="openInvitation()">
+    <svg class="env-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M2 6 L12 14 L22 6"/></svg>
+    Buka Undangan
+  </button>
+</div>
+
+<audio id="bgMusic" loop autoplay playsinline>
+  <source src="SnapTik.Net_7365545701339647238.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ================= MAIN ================= -->
+<div id="main">
+
+  <!-- opening verse -->
+  <section class="fade-up">
+    <span class="wedding-decor heart">💖</span>
+    <span class="wedding-decor bloom">🌸</span>
+    <div class="divider-orn">✝</div>
+    <p class="verse">"Kasih itu sabar, kasih itu murah hati; ia tidak cemburu, ia tidak memegahkan diri dan tidak sombong. Kasih tidak pernah berkesudahan."</p>
+    <span class="verse-ref">1 Korintus 13 : 4, 8</span>
+    <div class="divider"></div>
+    <p style="font-size:16px;color:var(--ink-soft);line-height:1.8;max-width:380px;margin:0 auto;">
+      Dengan mengucap syukur atas kasih dan penyertaan Tuhan Yesus Kristus, kami bermaksud mengundung Bapak / Ibu / Saudara/i untuk turut hadir dan memberikan doa restu dalam pemberkatan pernikahan kami.
+    </p>
+  </section>
+
+  <!-- couple -->
+  <section class="fade-up">
+    <span class="wedding-decor ring">💍</span>
+    <h2 class="section-title">Mempelai</h2>
+    <div class="divider"></div>
+
+    <div class="couple-card">
+      <div class="avatar-frame"><span class="avatar-initial">R</span></div>
+      <div class="full-name">Rizkhy Alcantara Palirante</div>
+      <div class="parents">Putra yang penuh semangat dan kasih</div>
+    </div>
+
+    <div class="couple-and">&amp;</div>
+
+    <div class="couple-card">
+      <div class="avatar-frame"><span class="avatar-initial">F</span></div>
+      <div class="full-name">Feronikaa Itinkk VeLove</div>
+      <div class="parents">Putri yang lembut dan penuh kelembutan</div>
+    </div>
+  </section>
+
+  <!-- event -->
+  <section class="fade-up">
+    <span class="wedding-decor spark">✨</span>
+    <h2 class="section-title">Acara Suci</h2>
+    <div class="divider"></div>
+
+    <div class="event-card">
+      <div class="event-icon">✝</div>
+      <div class="event-name">Pemberkatan Pernikahan</div>
+      <p class="event-line">
+        Gereja Katolik Santa Maria<br>
+        Palu, Sulawesi Tengah<br><br>
+        Kamis, 30 Juli 2026<br>
+        Pukul 10.00 WITA – selesai
+      </p>
+      <a class="map-btn" href="https://www.google.com/maps/search/Gereja+Katolik+Santa+Maria+Palu" target="_blank" rel="noopener">Lihat Lokasi</a>
+    </div>
+
+    <div class="event-card">
+      <div class="event-icon">♥</div>
+      <div class="event-name">Resepsi Pernikahan</div>
+      <p class="event-line">
+        Hotel Best Western Plus Coco Palu<br>
+        Jl. Basuki Rahmat No.127, Palu<br><br>
+        Kamis, 30 Juli 2026<br>
+        Pukul 18.00 WITA – selesai
+      </p>
+      <a class="map-btn" href="https://www.google.com/maps/search/Hotel+Best+Western+Plus+Coco+Palu+Jl.+Basuki+Rahmat+No.127+Palu" target="_blank" rel="noopener">Lihat Lokasi</a>
+    </div>
+
+    <div class="countdown" id="countdown">
+      <div class="cd-box"><div class="cd-num" id="cd-d">00</div><div class="cd-label">Hari</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-h">00</div><div class="cd-label">Jam</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-m">00</div><div class="cd-label">Menit</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-s">00</div><div class="cd-label">Detik</div></div>
+    </div>
+  </section>
+
+  <!-- love verse 2 -->
+  <section class="fade-up">
+    <div class="divider-orn">❧</div>
+    <p class="verse">"Taruhlah aku seperti meterai pada hatimu, kasih itu kuat seperti maut... air yang banyak tak dapat memadamkan cinta, dan sungai tak dapat menghanyutkannya."</p>
+    <span class="verse-ref">Kidung Agung 8 : 6–7</span>
+  </section>
+
+  <!-- wishes -->
+  <section class="fade-up">
+    <h2 class="section-title">Doa &amp; Ucapan</h2>
+    <div class="divider"></div>
+    <p class="wish-note">Kehadiran dan doa restu Bapak / Ibu / Saudara/i merupakan berkat dan kebahagiaan yang sangat berarti bagi kami berdua.</p>
+    <a class="send-btn" id="waBtn" href="#" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.5.1-.2 0-.4 0-.5C10 9 9.4 7.6 9.1 7c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3C7 7.2 6.3 7.9 6.3 9.3c0 1.4 1 2.8 1.1 3 .1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.5 5.2L2 22l4.9-1.3C8.4 21.6 10.1 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.7 0-3.3-.5-4.6-1.3l-.3-.2-3.4.9.9-3.3-.2-.3C3.5 14.5 3 13.3 3 12c0-5 4-9 9-9s9 4 9 9-4 9-9 9z"/></svg>
+      Kirim Ucapan via WhatsApp
+    </a>
+  </section>
+
+  <!-- closing -->
+  <section id="closing">
+    <div class="divider-orn" style="color:var(--gold);">✝</div>
+    <p class="verse">"Yang telah dipersatukan Allah, tidak boleh diceraikan oleh manusia." Dengan restu-Nya, kami memulai babak baru dalam ikatan yang kudus ini.</p>
+    <span class="verse-ref">Markus 10 : 9</span>
+    <div class="footer-names">Rizkhy &amp; Feronikaa</div>
+    <p class="footer-thanks">Merupakan suatu kehormatan dan kebahagiaan bagi kami<br>apabila Bapak / Ibu / Saudara/i berkenan hadir<br>untuk memberikan doa restu.</p>
+  </section>
+</div>
+
+<script>
+  // ---- ambil nama tamu dari parameter link (?to=Nama) ----
+  const params = new URLSearchParams(window.location.search);
+  const guest = params.get('to');
+  if (guest) {
+    document.getElementById('guestName').textContent = decodeURIComponent(guest);
+  }
+
+  // ---- buka undangan ----
+  function openInvitation(){
+    document.getElementById('cover').style.display = 'none';
+    document.getElementById('main').style.display = 'block';
+    window.scrollTo(0,0);
+    revealOnScroll();
+    startCountdown();
+
+    const music = document.getElementById('bgMusic');
+    if (music) {
+      music.play().catch(()=>{});
+      music.loop = true;
+      music.volume = 0.7;
+    }
+  }
+
+  // ---- fade up on scroll ----
+  function revealOnScroll(){
+    const items = document.querySelectorAll('.fade-up');
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+    }, {threshold:0.15});
+    items.forEach(i=>obs.observe(i));
+  }
+
+  // ---- countdown ----
+  function startCountdown(){
+    const target = new Date('2026-07-30T10:00:00+08:00').getTime();
+    function tick(){
+      const now = new Date().getTime();
+      let diff = target - now;
+      if(diff < 0) diff = 0;
+      const d = Math.floor(diff/(1000*60*60*24));
+      const h = Math.floor((diff/(1000*60*60))%24);
+      const m = Math.floor((diff/(1000*60))%60);
+      const s = Math.floor((diff/1000)%60);
+      document.getElementById('cd-d').textContent = String(d).padStart(2,'0');
+      document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+      document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+      document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  // ---- tombol WA ucapan (isi otomatis nama tamu) ----
+  const waMsg = encodeURIComponent(
+    `Turut berbahagia atas pernikahan Rizkhy & Feronikaa Semoga Tuhan senantiasa memberkati rumah tangga kalian.${guest ? ' — dari ' + decodeURIComponent(guest) : ''}`
+  );
+  document.getElementById('waBtn').href = `https://wa.me/6285136703848?text=${waMsg}`;
+</script>
+</body>
+</html>
